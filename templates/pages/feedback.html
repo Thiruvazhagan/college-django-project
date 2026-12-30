@@ -1,0 +1,59 @@
+{% extends "pages/base.html" %}
+{% block content %}
+<h1>Course Feedback</h1>
+<p class="subtitle">Please answer a few quick questions to help us improve this Django course site.</p>
+
+<form method="post" class="feedback-card">
+    {% csrf_token %}
+
+    <div class="form-group">
+        <label for="fb-name">1. Your Name *</label>
+        <input type="text" id="fb-name" name="name" value="{% if user.is_authenticated %}{{ user.username }}{% endif %}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="fb-email">2. Email (optional)</label>
+        <input type="email" id="fb-email" name="email" placeholder="you@example.com">
+    </div>
+
+    <div class="form-group">
+        <label for="fb-rating">3. How would you rate this Django course overall? *</label>
+        <select id="fb-rating" name="rating" required>
+            {% for value, label in rating_choices %}
+                <option value="{{ value }}">{{ label }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>4. How easy was Django to understand? *</label>
+        <div class="radio-group">
+            {% for value, label in understanding_choices %}
+                <label class="radio-option">
+                    <input type="radio" name="ease_of_understanding" value="{{ value }}" required>
+                    {{ label }}
+                </label>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="fb-topic">5. Which Django topic did you like most? *</label>
+        <select id="fb-topic" name="favorite_topic" required>
+            <option value="" disabled selected>Select a topic</option>
+            {% for value, label in topic_choices %}
+                <option value="{{ value }}">{{ label }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="fb-comments">6. Any suggestions, questions, or topics to add?</label>
+        <textarea id="fb-comments" name="comments" rows="4" placeholder="Write your feedback here..."></textarea>
+    </div>
+
+    <button type="submit" class="btn">Save Feedback</button>
+</form>
+
+<p class="muted-note">{{ feedback_count }} feedback response{{ feedback_count|pluralize }} saved so far.</p>
+{% endblock %}

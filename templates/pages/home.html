@@ -1,0 +1,51 @@
+
+</h1>
+
+{% if user.is_authenticated %}
+    <div class="login-card">
+        <h2>Welcome, {{ user.username }}!</h2>
+        <p>You are logged in.</p>
+        <div class="action-links">
+            <a href="{% url 'pages:about' %}" class="btn btn-secondary">About Django</a>
+            <a href="{% url 'pages:feedback' %}" class="btn btn-secondary">Give Feedback</a>
+        </div>
+        <form method="post" action="{% url 'pages:logout' %}" class="logout-form">
+            {% csrf_token %}
+            <button type="submit" class="btn">Log out</button>
+        </form>
+    </div>
+{% else %}
+    <div class="auth-grid">
+        <form method="post" action="{% url 'pages:home' %}" class="login-card">
+            {% csrf_token %}
+            <h2>Login</h2>
+            {% if error %}
+                <p class="error">{{ error }}</p>
+            {% endif %}
+            <div class="form-group">
+                <label for="login-username">Username</label>
+                <input type="text" id="login-username" name="username" autocomplete="username" required>
+            </div>
+            <div class="form-group">
+                <label for="login-password">Password</label>
+                <input type="password" id="login-password" name="password" autocomplete="current-password" required>
+            </div>
+            <button type="submit" class="btn">Login</button>
+        </form>
+
+        <form method="post" action="{% url 'pages:register' %}" class="login-card">
+            {% csrf_token %}
+            <h2>Create Account</h2>
+            <div class="form-group">
+                <label for="reg-username">Username</label>
+                <input type="text" id="reg-username" name="username" autocomplete="username" required>
+            </div>
+            <div class="form-group">
+                <label for="reg-password">Password</label>
+                <input type="password" id="reg-password" name="password" autocomplete="new-password" required>
+            </div>
+            <button type="submit" class="btn">Create Account</button>
+        </form>
+    </div>
+{% endif %}
+{% endblock %}

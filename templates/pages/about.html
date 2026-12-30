@@ -1,0 +1,48 @@
+{% extends "pages/base.html" %}
+{% block content %}
+<h1>About {{ course_name }}</h1>
+
+<section class="content-card">
+    <h2>What is Django?</h2>
+    <p>
+        Django is a high-level Python web framework designed to help developers build
+        secure, fast, and maintainable web applications quickly. It follows the
+        <strong>&ldquo;batteries included&rdquo;</strong> philosophy, giving you built-in tools
+        for routing, HTML templates, databases, user authentication, and an admin panel.
+    </p>
+</section>
+
+<section class="content-card">
+    <h2>How Django Works: MTV Architecture</h2>
+    <div class="info-grid">
+        <div class="info-box">
+            <h3>Model</h3>
+            <p>Defines your database tables as Python classes and handles data queries using Django&rsquo;s ORM.</p>
+        </div>
+        <div class="info-box">
+            <h3>Template</h3>
+            <p>Renders HTML pages with dynamic data using template tags like <code>&#123;% extends %&#125;</code> and <code>&#123;&#123; variable &#125;&#125;</code>.</p>
+        </div>
+        <div class="info-box">
+            <h3>View</h3>
+            <p>Contains the Python logic that processes each request, interacts with models, and returns a response.</p>
+        </div>
+    </div>
+</section>
+
+<section class="content-card">
+    <h2>Key Features Covered in This Site</h2>
+    <ul class="feature-list">
+        <li><strong>URL Routing:</strong> Connecting paths like <code>/</code>, <code>/about/</code>, and <code>/feedback/</code> to views.</li>
+        <li><strong>Template Inheritance:</strong> Sharing a common layout and navigation bar via <code>base.html</code>.</li>
+        <li><strong>Static Files:</strong> Serving stylesheets from <code>static/css/style.css</code> using <code>&#123;% static %&#125;</code>.</li>
+        <li><strong>Authentication &amp; Security:</strong> Creating accounts, hashing passwords, managing login sessions, and CSRF protection.</li>
+        <li><strong>Database Persistence:</strong> Storing feedback responses in SQLite through Django models and viewing them in the admin panel.</li>
+    </ul>
+</section>
+
+<p class="cta-row">
+    Have thoughts on this Django course site?
+    <a href="{% url 'pages:feedback' %}" class="btn">Share Feedback</a>
+</p>
+{% endblock %}
