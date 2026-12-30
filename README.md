@@ -79,8 +79,8 @@ django_course/
 ### 1. Clone the repository
 
 ```powershell
-git clone https://github.com/Thiruvazhagan/<REPO_NAME>.git
-cd <REPO_NAME>
+git clone https://github.com/Thiruvazhagan/college-django-project.git
+cd college-django-project
 ```
 
 ### 2. Create and activate a virtual environment
